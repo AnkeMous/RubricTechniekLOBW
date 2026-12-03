@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Techniek rugslag</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-user-select:none;user-select:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+body{margin:0;background:#f0f6fa;color:#0b2a45;font-family:"Segoe UI",Calibri,-apple-system,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+/* Banner (KU Leuven-stijl) */
+.banner{background:linear-gradient(135deg,#082f4d 0%,#00407A 100%);color:#fff;border-bottom:4px solid #52BDEC}
+.banner-in{max-width:1280px;margin:0 auto;padding:30px 20px 32px}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9fdcf5}
+.banner h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:#fff;margin:0 0 12px}
+.ondertitel{margin:0;max-width:780px;font-size:16px;line-height:1.55;color:#e1f1f9}
+main{max-width:1280px;margin:0 auto;padding:10px 16px 40px}
+.panel{background:#fff;border:1px solid #d3e6f1;border-radius:14px;box-shadow:0 1px 2px rgba(0,40,70,.06),0 6px 18px rgba(0,40,70,.06);padding:20px 22px;margin:16px 0}
+.panel>h2{font-size:21px;font-weight:700;color:#00407A;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #d6e9f4}
+.panel.wide{padding:16px 12px}
+.panel.wide>h2{margin-left:10px;margin-right:10px}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1D8DB0;margin-bottom:8px}
+.muted,.small{font-size:13px;color:#4a6478}
+.msg{background:#fff4dc;border:1px solid #f0d58a;padding:10px 12px;border-radius:8px;margin-bottom:10px}
+/* Knoppen */
+.btn,.tab,.gb,.sb{display:inline-block;border:1px solid #8fb6cc;border-radius:8px;background:#fff;color:#0b2a45;cursor:pointer;font-size:16px}
+.btn{padding:10px 16px;margin:2px 6px 2px 0}
+.btn.pri{background:#52BDEC;color:#00407A;border-color:#1D8DB0;font-weight:bold;box-shadow:0 1px 2px rgba(0,64,122,.25)}
+.btn.dan{color:#a12626;border-color:#a12626}
+.btn.dan.arm{background:#a12626;color:#fff}
+.tab{padding:10px 16px;margin:0 6px 8px 0;font-weight:600}
+.tab.on,.gb.on,.sb.on{background:#52BDEC;color:#00407A;border-color:#1D8DB0;font-weight:bold;box-shadow:inset 0 0 0 1px #1D8DB0}
+.gb{padding:10px 14px;margin:0 8px 8px 0;min-width:128px;text-align:left;font-weight:600}
+.gb small{display:block;font-weight:normal;font-size:12px;color:#4a6478}
+.gb.on small{color:#00407A}
+.sb{padding:8px 10px;margin:2px 4px 2px 0;font-size:14px}
+.sb.on{background:#4a6478;border-color:#4a6478;color:#fff}
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid #a9c7d8;background:#fff}
+/* Rubric */
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #b9d3e2;border-radius:8px}
+table.g{border-collapse:collapse;table-layout:fixed;width:100%;min-width:940px}
+.g th,.g td{border:1px solid #c9e3f2;padding:0;text-align:center}
+.g th{background:#dff1fa;color:#00407A;font-size:12px;font-weight:600}
+.g th.grp{background:#00407A;color:#fff;font-size:13px;padding:6px 2px;text-transform:uppercase;letter-spacing:.5px}
+.g th.grp.b{background:#1D8DB0}.g th.grp.c{background:#082f4d}
+.g th.nm{text-align:left;padding-left:8px;vertical-align:bottom;padding-bottom:6px}
+.v{display:inline-block;-webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;-webkit-transform:rotate(180deg);transform:rotate(180deg);height:128px;margin:6px auto;line-height:1.15;font-size:12px}
+.v.sh{height:52px}
+.g tr.sr td{border-bottom:5px solid #00407A}
+.g td.name{text-align:left;padding:4px 6px;font-size:14px;font-weight:bold;line-height:1.2;vertical-align:top;word-wrap:break-word}
+.g td.name.dn{background:#dff3e5}
+.chk{float:right;width:34px;height:34px;line-height:30px;margin:0 0 4px 4px;text-align:center;font-size:22px;border:2px solid #8fb6cc;border-radius:8px;background:#fff;color:#8fb6cc;cursor:pointer}
+.chk.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
+.g td.cc{padding:0;vertical-align:top}
+.g td.cc.miss{outline:3px solid #d64545;outline-offset:-3px}
+.o{height:30px;line-height:30px;font-size:17px;font-weight:bold;cursor:pointer;border-bottom:1px solid #fff;background:#eef3f6;color:#6b7a88}
+.o.v1.on{background:#2e9e5b;color:#fff}.o.v5.on{background:#f0a31a;color:#fff}.o.v0.on{background:#d64545;color:#fff}
+.g td.offc{background:#dfe4e8}
+.all{display:inline-block;margin-top:4px;padding:6px 8px;border:1px solid #1D8DB0;border-radius:6px;color:#00407A;font-size:12px;font-weight:bold;cursor:pointer;background:#eaf6fc}
+.g td.tot{font-weight:bold;background:#f4f9fc;font-size:15px}
+.g td.p20{font-weight:bold;background:#dff1fa;color:#00407A;font-size:16px}
+.g tr.off td.name{color:#7a8794}
+.g .bl{border-left:3px solid #082f4d}
+#fh{position:fixed;top:0;z-index:20;overflow:hidden;display:none;box-shadow:0 3px 6px rgba(0,0,0,.25);background:#fff}
+#toast{position:fixed;left:10px;right:10px;bottom:14px;z-index:40;background:#a12626;color:#fff;padding:14px;border-radius:10px;font-weight:bold;display:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;background:#4a6478;color:#fff;font-size:12px;font-weight:bold}
+.row{display:table;width:100%;padding:6px 0;border-top:1px solid #d6e9f4}
+.row>div{display:table-cell;vertical-align:middle}
+/* Voorbeeld/rapport (liggend, past op één scherm) */
+.rt{border-collapse:collapse;table-layout:fixed;width:100%;font-size:12px}
+.rt th,.rt td{border:1px solid #c9e3f2;padding:3px 2px;text-align:center;overflow:hidden}
+.rt th{background:#dff1fa;color:#00407A;font-size:11px}
+.rt th.grp{background:#00407A;color:#fff;text-transform:uppercase;padding:5px 2px}
+.rt th.grp.b{background:#1D8DB0}.rt th.grp.c{background:#082f4d}
+.rt td.l{text-align:left;padding-left:5px;font-weight:bold;font-size:12px;word-wrap:break-word}
+.rt td.gr{background:#082f4d;color:#fff;text-align:left;font-weight:bold;padding:5px 8px;font-size:13px}
+.rt tr.sr td{border-bottom:4px solid #00407A}
+.rt td.s1{background:#dff3e5}.rt td.s5{background:#fff0cf}.rt td.s0{background:#fbe0e0}
+.rt td.t{font-weight:bold;background:#f4f9fc}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ .noprint{display:none!important}
+ body{background:#fff}
+ .banner{background:none!important;color:#000;border-bottom:2px solid #00407A}
+ .banner-in{padding:0 0 6px}.banner h1{color:#00407A;font-size:20px;margin:0}.eyebrow,.ondertitel{display:none}
+ .panel{box-shadow:none;border:0;padding:0}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media (max-width:560px){.banner h1{font-size:26px}.banner-in{padding:22px 16px}}
+</style>
+</head>
+<body>
+<header class="banner"><div class="banner-in">
+ <p class="eyebrow">Observatie / Sportpractica / 1e bachelor LO&amp;BW</p>
+ <h1>Techniek rugslag</h1>
+ <p class="ondertitel">Eén score per onderdeel: 1, ½ of 0. Het punt op 12 en op 20 wordt automatisch berekend. Werkt lokaal op dit toestel, zonder je gegevens te uploaden.</p>
+</div></header>
+<main>
+ <div class="panel noprint"><div class="lbl">Groep kiezen</div><div id="groups"></div></div>
+ <div id="tabs" class="noprint"></div>
+ <div id="view"></div>
+ <p class="small noprint">Alle gegevens blijven op dit toestel (niets wordt verstuurd) en worden bewaard in deze browser tot je ze wist.</p>
+</main>
+<div id="fh" class="noprint"></div>
+<div id="toast"></div>
+<script>
+(function(){
+var CR=['Horizontaal','Rollen','Kijken naar plafond','Vanuit heupen','Benen actief & opwaarts bewegen','Coördinatie: steun-duw','Insteken pink','Insteken schouderbreedte','Lateraal trek','Hoge elleboog','Neerwaartse duw','Gestrekt overzwaai'];
+var GRP=[['Ligging',3,''],['Beenbeweging',2,'b'],['Armbeweging',7,'c']];
+var STAT=[['afw','Afwezig'],['bles','Geblesseerd'],['taak','Taak niet in orde']];
+var KEY='rugslag_techniek_v1',NG=6;
+var D={groups:[],g:0,pin:true},tab='rubric',msg='',armed='',ERR=null,tt=null;
+function load(){
+ try{var r=window.localStorage.getItem(KEY);if(r){var x=JSON.parse(r);
+  if(x&&x.groups&&x.groups.length){D=x}
+  else if(x&&x.students){D={groups:[{name:'Groep 1',students:x.students}],g:0,pin:x.pin!==false}}}}catch(e){}
+ while(D.groups.length<NG)D.groups.push({name:'Groep '+(D.groups.length+1),students:[]});
+ if(D.pin===undefined)D.pin=true;if(!D.g||D.g>=D.groups.length)D.g=0;
+}
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function G(){return D.groups[D.g]}
+function ST(){return G().students}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(n,d){return n.toFixed(d).replace('.',',')}
+function $(id){return document.getElementById(id)}
+function calc(s){var t=0,k=0,i;for(i=0;i<s.s.length;i++){if(s.s[i]!==null){t+=s.s[i];k++}}return {t:t,k:k,p20:t*20/12,r:Math.round(t*20/12*2)/2}}
+function newStudent(n){var a=[],i;for(i=0;i<12;i++)a.push(null);return {n:n,s:a,st:'',done:false}}
+function statLabel(k){for(var i=0;i<STAT.length;i++)if(STAT[i][0]===k)return STAT[i][1];return ''}
+function cnt(g){var n=0,i;for(i=0;i<g.students.length;i++)if(g.students[i].done)n++;return n}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';if(tt)clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},7000)}
+function hideToast(){$('toast').style.display='none'}
+function render(){
+ var tabs=[['rubric','Rubric'],['namen','Namen & status'],['over','Downloaden']],h='',i,g;
+ for(i=0;i<D.groups.length;i++){g=D.groups[i];
+  h+='<span class="gb'+(i===D.g?' on':'')+'" data-g="'+i+'">'+esc(g.name)+'<small>'+(g.students.length?cnt(g)+' / '+g.students.length+' klaar':'nog geen namen')+'</small></span>';}
+ $('groups').innerHTML=h;
+ h='';
+ for(i=0;i<tabs.length;i++)h+='<span class="tab'+(tab===tabs[i][0]?' on':'')+'" data-tab="'+tabs[i][0]+'">'+tabs[i][1]+'</span>';
+ $('tabs').innerHTML=h;
+ $('fh').style.display='none';
+ if(tab==='rubric')viewGrid();else if(tab==='namen')viewNamen();else viewOver();
+}
+function colgroup(){var h='<colgroup><col style="width:150px">',j;for(j=0;j<12;j++)h+='<col>';return h+'<col style="width:46px"><col style="width:52px"></colgroup>'}
+function headRows(){
+ var h='<tr><th class="nm" rowspan="2">Naam student</th>',i,j;
+ for(i=0;i<GRP.length;i++)h+='<th class="grp '+GRP[i][2]+' bl" colspan="'+GRP[i][1]+'">'+GRP[i][0]+'</th>';
+ h+='<th colspan="2" class="grp bl" style="background:#52BDEC;color:#00407A">Punt</th></tr><tr>';
+ for(j=0;j<12;j++)h+='<th'+((j===0||j===3||j===5)?' class="bl"':'')+'><div class="v">'+esc(CR[j])+'</div></th>';
+ h+='<th class="bl"><div class="v sh">op 12</div></th><th><div class="v sh">op 20</div></th></tr>';
+ return h;
+}
+function rowInner(i){
+ var s=ST()[i],c=calc(s),h='',j,off=!!s.st;
+ h+='<td class="name'+(s.done?' dn':'')+'"><span class="chk'+(s.done?' on':'')+'" data-done="'+i+'">'+(s.done?'✓':'')+'</span>'+esc(s.n)+'<br>';
+ if(off)h+='<span class="pill">'+esc(statLabel(s.st))+'</span>';
+ else h+='<span class="all" data-all="'+i+'">alles 1</span>';
+ h+='</td>';
+ for(j=0;j<12;j++){
+  var v=s.s[j],bl=(j===0||j===3||j===5)?' bl':'';
+  if(off){h+='<td class="offc'+bl+'"></td>';continue}
+  var miss=ERR&&ERR.row===i&&v===null&&ERR.cols.indexOf(j)>-1;
+  h+='<td class="cc'+bl+(miss?' miss':'')+'">'
+   +'<div class="o v1'+(v===1?' on':'')+'" data-v="1" data-r="'+i+'" data-c="'+j+'">1</div>'
+   +'<div class="o v5'+(v===0.5?' on':'')+'" data-v="0.5" data-r="'+i+'" data-c="'+j+'">½</div>'
+   +'<div class="o v0'+(v===0?' on':'')+'" data-v="0" data-r="'+i+'" data-c="'+j+'">0</div></td>';
+ }
+ if(off)h+='<td class="tot bl" colspan="2">—</td>';
+ else h+='<td class="tot bl">'+(c.k===0?'':fmt(c.t,1)+(c.k<12?'*':''))+'</td><td class="p20">'+(c.k===0?'':fmt(c.p20,1))+'</td>';
+ return h;
+}
+function updCount(){var e=$('cnt');if(e)e.innerHTML='Klaar: <b>'+cnt(G())+' / '+ST().length+'</b>';var gb=$('groups').children[D.g];if(gb)gb.innerHTML=esc(G().name)+'<small>'+cnt(G())+' / '+ST().length+' klaar</small>'}
+function viewGrid(){
+ var v=$('view'),S=ST(),h='',i;
+ h+='<div class="panel wide"><h2>Rubric · '+esc(G().name)+'</h2>';
+ if(!S.length){v.innerHTML=h+'<div class="msg" style="margin:0 10px">Deze groep heeft nog geen namen. Ga naar <b>Namen &amp; status</b> om een lijst te plakken of te laden.</div></div>';return}
+ h+='<div style="margin:0 10px 10px"><span class="btn" id="pin">'+(D.pin?'☑':'☐')+' Kolomtitels vastzetten</span><span class="small" id="cnt"></span><span class="small"> &middot; vinkje bij de naam = student afgewerkt &middot; * = nog niet alles ingevuld</span></div>';
+ h+='<div class="sc" id="sc"><table class="g" id="gt">'+colgroup()+headRows();
+ for(i=0;i<S.length;i++)h+='<tr id="r'+i+'" class="sr'+(S[i].st?' off':'')+'">'+rowInner(i)+'</tr>';
+ h+='</table></div></div>';
+ v.innerHTML=h;updCount();
+ $('fh').innerHTML='<table class="g" id="ft">'+colgroup()+headRows()+'</table>';
+ var sc=$('sc');if(sc.addEventListener)sc.addEventListener('scroll',posHeader,false);
+ posHeader();
+}
+function posHeader(){
+ var fh=$('fh'),w=$('sc'),tb=$('gt');
+ if(!fh||!w||!tb||tab!=='rubric')return;
+ if(!D.pin){fh.style.display='none';return}
+ var r=tb.getBoundingClientRect(),hh=tb.rows[0].offsetHeight+tb.rows[1].offsetHeight;
+ if(r.top<0&&r.bottom>hh+40){
+  var wr=w.getBoundingClientRect(),ft=$('ft');
+  fh.style.display='block';fh.style.left=wr.left+'px';fh.style.width=w.clientWidth+'px';
+  ft.style.width=tb.offsetWidth+'px';ft.style.marginLeft=(-w.scrollLeft)+'px';
+ }else fh.style.display='none';
+}
+function updRow(i){var tr=$('r'+i);tr.className='sr'+(ST()[i].st?' off':'');tr.innerHTML=rowInner(i);updCount()}
+function dan(key,label){return '<span class="btn dan'+(armed===key?' arm':'')+'" data-arm="'+key+'">'+(armed===key?'Zeker? Tik nogmaals':label)+'</span>'}
+function viewNamen(){
+ var v=$('view'),h='',S=ST(),i,j;
+ h+='<div class="panel"><h2>Je werkt in: '+esc(G().name)+'</h2><div class="small" style="margin-bottom:6px">Kies bovenaan een andere groep om voor die groep de namen klaar te zetten (6 groepen beschikbaar).</div><div class="lbl">Naam van deze groep</div><input type="text" id="gname" value="'+esc(G().name)+'"></div>';
+ h+='<div class="panel"><h2>Namen toevoegen</h2><div class="small">Kopieer uit Excel beide kolommen (naam + voornaam) en plak ze hier: elke regel wordt één naam. Of laad een .txt/.csv-bestand.</div>';
+ h+='<textarea id="paste" rows="7" placeholder="Janssens An&#10;Peeters Tom&#10;..." style="margin-top:8px"></textarea>';
+ h+='<div style="margin-top:8px"><span class="btn pri" id="add">Toevoegen</span><span class="btn" id="repl">Lijst vervangen</span></div>';
+ h+='<div style="margin-top:8px"><input type="file" id="file" accept=".txt,.csv,text/plain,text/csv"></div>';
+ if(msg){h+='<div class="msg" style="margin-top:8px">'+esc(msg)+'</div>';msg=''}
+ h+='</div><div class="panel"><h2>Studenten &amp; status ('+S.length+')</h2><div class="small">Tik een status aan als iemand niet kan deelnemen. In de rubric wordt die student dan grijs.</div>';
+ for(i=0;i<S.length;i++){
+  h+='<div class="row" style="padding:8px 0"><div style="width:30%"><b>'+(i+1)+'.</b> '+esc(S[i].n)+'</div><div>';
+  for(j=0;j<3;j++)h+='<span class="sb'+(S[i].st===STAT[j][0]?' on':'')+'" data-ss="'+STAT[j][0]+'" data-r="'+i+'">'+(S[i].st===STAT[j][0]?'☑ ':'☐ ')+STAT[j][1]+'</span>';
+  h+='</div><div style="text-align:right;width:100px">'+dan('del'+i,'Verwijder')+'</div></div>';
+ }
+ h+='</div><div class="panel"><h2>Deze groep beheren</h2>'+dan('wipesc','Scores wissen')+dan('wipe','Namen &amp; scores wissen')+'</div>';
+ v.innerHTML=h;
+}
+function parseNames(t){
+ var L=t.split(/\r?\n/),out=[],i,j,x,p,q;
+ for(i=0;i<L.length;i++){
+  x=L[i].replace(/^\s+|\s+$/g,'');
+  if(!x)continue;
+  p=(x.indexOf('\t')>-1||x.indexOf(';')>-1)?x.split(/[\t;]+/):(x.indexOf(',')>-1?x.split(','):[x]);
+  q=[];
+  for(j=0;j<p.length;j++){var y=p[j].replace(/^[\s"]+|[\s"]+$/g,'');if(y)q.push(y)}
+  if(q.length)out.push(q.join(' '));
+ }
+ return out;
+}
+function addNames(arr,replace){var i;if(replace)G().students=[];for(i=0;i<arr.length;i++)ST().push(newStudent(arr[i]));save();msg=arr.length+' naam/namen '+(replace?'geladen':'toegevoegd')+' in '+G().name+'.';render()}
+function table(){
+ var h=['Groep','Naam','Status','Afgewerkt'],i,j,k,r=[];
+ for(i=0;i<CR.length;i++)h.push(CR[i]);
+ h.push('Totaal /12','Punt /20','Afgerond /20');r.push(h);
+ for(k=0;k<D.groups.length;k++)for(i=0;i<D.groups[k].students.length;i++){
+  var s=D.groups[k].students[i],c=calc(s),a=[D.groups[k].name,s.n,s.st?statLabel(s.st):'',s.done?'ja':''];
+  for(j=0;j<12;j++)a.push(s.st||s.s[j]===null?'':String(s.s[j]).replace('.',','));
+  if(s.st||c.k===0)a.push('','','');else a.push(fmt(c.t,1),fmt(c.p20,1),fmt(c.r,1));
+  r.push(a);
+ }
+ return r;
+}
+function tsv(){var t=table(),o=[],i;for(i=0;i<t.length;i++)o.push(t[i].join('\t'));return o.join('\n')}
+function csv(){var t=table(),o=[],i,j,a;for(i=0;i<t.length;i++){a=[];for(j=0;j<t[i].length;j++)a.push('"'+String(t[i][j]).replace(/"/g,'""')+'"');o.push(a.join(';'))}return '\ufeff'+o.join('\r\n')}
+function preview(){
+ var h='<table class="rt"><colgroup><col style="width:158px"><col style="width:34px"><col style="width:68px">',i,j,k,any=false;
+ for(j=0;j<12;j++)h+='<col>';
+ h+='<col style="width:40px"><col style="width:42px"><col style="width:48px"></colgroup>';
+ h+='<tr><th rowspan="2" class="l" style="text-align:left;vertical-align:bottom">Naam student</th><th rowspan="2"><div class="v sh">klaar</div></th><th rowspan="2" style="vertical-align:bottom">Status</th>';
+ for(i=0;i<GRP.length;i++)h+='<th class="grp '+GRP[i][2]+'" colspan="'+GRP[i][1]+'">'+GRP[i][0]+'</th>';
+ h+='<th class="grp" colspan="3" style="background:#52BDEC;color:#00407A">Punt</th></tr><tr>';
+ for(j=0;j<12;j++)h+='<th><div class="v" style="height:118px">'+esc(CR[j])+'</div></th>';
+ h+='<th><div class="v sh">op 12</div></th><th><div class="v sh">op 20</div></th><th><div class="v sh">afgerond</div></th></tr>';
+ for(k=0;k<D.groups.length;k++){
+  var S=D.groups[k].students;if(!S.length)continue;any=true;
+  h+='<tr><td class="gr" colspan="18">'+esc(D.groups[k].name)+'</td></tr>';
+  for(i=0;i<S.length;i++){
+   var s=S[i],c=calc(s),off=!!s.st;
+   h+='<tr class="sr"><td class="l">'+esc(s.n)+'</td><td>'+(s.done?'✓':'')+'</td><td>'+(off?'<span class="pill">'+esc(statLabel(s.st))+'</span>':'')+'</td>';
+   for(j=0;j<12;j++){var x=s.s[j];h+='<td'+(!off&&x===1?' class="s1"':!off&&x===0.5?' class="s5"':!off&&x===0?' class="s0"':'')+'>'+(off||x===null?'':x===0.5?'½':x)+'</td>'}
+   if(off||c.k===0)h+='<td class="t"></td><td class="t"></td><td class="t"></td>';
+   else h+='<td class="t">'+fmt(c.t,1)+'</td><td class="t">'+fmt(c.p20,1)+'</td><td class="t">'+fmt(c.r,1)+'</td>';
+   h+='</tr>';
+  }
+ }
+ h+='</table>';
+ return any?h:'<div class="msg">Nog geen studenten ingevoerd.</div>';
+}
+function viewOver(){
+ var v=$('view'),h='';
+ h+='<div class="panel noprint"><h2>Ingevulde rubric downloaden</h2><div class="small">Eén rij per student (alle groepen): groep, naam, status, afgewerkt, alle 12 scores, totaal /12, punt /20 en afgerond.</div>'
+ +'<div style="margin:10px 0"><span class="btn pri" id="dl">Download (.csv voor Excel)</span><span class="btn" id="mail">Mail naar mezelf</span><span class="btn" id="copy">Kopieer</span><span class="btn" id="prn">Afdrukken / PDF</span></div>'
+ +'<div class="small" id="dlmsg">Lukt de download niet op je iPad? Gebruik dan &lsquo;Mail naar mezelf&rsquo; (open de mail op je computer en plak in Excel) of &lsquo;Kopieer&rsquo;.</div>'
+ +'<textarea id="out" rows="2" readonly style="margin-top:8px"></textarea></div>';
+ h+='<div class="panel wide"><h2>Volledige rubric per student</h2>'+preview()+'</div>';
+ v.innerHTML=h;
+ $('out').value=tsv();
+}
+function fallbackMsg(m){$('dlmsg').innerHTML=m}
+function download(){
+ var m='Downloaden lukt niet op dit toestel. Gebruik &lsquo;Mail naar mezelf&rsquo; of &lsquo;Kopieer&rsquo;.';
+ try{
+  if(!window.claude||!window.claude.use){
+   if(window.Blob&&window.URL&&('download' in document.createElement('a'))){
+    var b=new Blob([csv()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='rugslag_resultaten.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    fallbackMsg('Download gestart ✓');return;
+   }
+   fallbackMsg(m);return;
+  }
+  window.claude.use('downloads').then(function(d){
+   if(!d){fallbackMsg(m);return}
+   return d.save({filename:'rugslag_resultaten.csv',data:csv()}).then(function(){fallbackMsg('Bestand aangeboden om te bewaren ✓ (kijk in je Downloads).')},function(er){
+    fallbackMsg(er&&er.code==='declined'?'Download geannuleerd.':m);
+   });
+  },function(){fallbackMsg(m)});
+ }catch(e){fallbackMsg(m)}
+}
+document.addEventListener('click',function(e){
+ var t=e.target,A=['data-tab','data-all','data-ss','data-g','data-v','data-done','data-arm'];
+ function has(n){for(var q=0;q<A.length;q++)if(n.getAttribute(A[q])!==null)return true;return n.id==='toast'||!!(n.id&&n.className&&/btn/.test(n.className))}
+ while(t&&t!==document&&!(t.getAttribute&&has(t)))t=t.parentNode;
+ if(!t||t===document)return;
+ var g=function(a){return t.getAttribute(a)},i,s,id=t.id;
+ if(armed&&g('data-arm')!==armed){armed='';if(tab==='namen'&&id!=='add'&&id!=='repl'){var keep=$('paste')?$('paste').value:'';render();if($('paste'))$('paste').value=keep}}
+ if(id==='toast'){hideToast();return}
+ if(g('data-g')!==null){D.g=parseInt(g('data-g'),10);ERR=null;armed='';hideToast();save();render();window.scrollTo(0,0);return}
+ if(g('data-tab')){tab=g('data-tab');render();window.scrollTo(0,0);return}
+ if(g('data-v')!==null){
+  i=parseInt(g('data-r'),10);s=ST()[i];
+  if(s.done){toast('Deze student is afgewerkt. Haal eerst het vinkje bij de naam weg om te wijzigen.');return}
+  var c=parseInt(g('data-c'),10),v=parseFloat(g('data-v'));
+  s.s[c]=(s.s[c]===v)?null:v;save();
+  if(ERR&&ERR.row===i){var m=[],j;for(j=0;j<12;j++)if(s.s[j]===null)m.push(j);ERR.cols=m;if(!m.length){ERR=null;hideToast()}}
+  updRow(i);return;
+ }
+ if(g('data-all')!==null){i=parseInt(g('data-all'),10);s=ST()[i];if(s.done){toast('Deze student is afgewerkt. Haal eerst het vinkje weg.');return}s.s=[1,1,1,1,1,1,1,1,1,1,1,1];save();if(ERR&&ERR.row===i){ERR=null;hideToast()}updRow(i);return}
+ if(g('data-done')!==null){
+  i=parseInt(g('data-done'),10);s=ST()[i];
+  if(s.done){s.done=false;save();updRow(i);return}
+  if(!s.st){
+   var ms=[],j;for(j=0;j<12;j++)if(s.s[j]===null)ms.push(j);
+   if(ms.length){
+    var pr=ERR&&ERR.row!==i?ERR.row:-1;
+    ERR={row:i,cols:ms};if(pr>-1)updRow(pr);updRow(i);
+    var nm=[];for(j=0;j<ms.length&&j<3;j++)nm.push(CR[ms[j]]);
+    toast('Niet afgewerkt: '+s.n+' mist nog '+ms.length+' score(s): '+nm.join(', ')+(ms.length>3?' …':'')+'. Vul de rood omlijnde vakjes in.');
+    return;
+   }
+  }
+  s.done=true;if(ERR&&ERR.row===i)ERR=null;hideToast();save();updRow(i);return;
+ }
+ if(g('data-ss')){i=parseInt(g('data-r'),10);s=ST()[i];s.st=(s.st===g('data-ss'))?'':g('data-ss');if(s.st)s.done=false;save();var kp=$('paste')?$('paste').value:'';render();if($('paste'))$('paste').value=kp;return}
+ if(g('data-arm')){
+  var key=g('data-arm');
+  if(armed!==key){armed=key;var kp2=$('paste')?$('paste').value:'';render();if($('paste'))$('paste').value=kp2;return}
+  armed='';
+  if(key.indexOf('del')===0){ST().splice(parseInt(key.substring(3),10),1)}
+  else if(key==='wipe'){G().students=[]}
+  else if(key==='wipesc'){var S=ST();for(i=0;i<S.length;i++){S[i].s=newStudent('').s;S[i].st='';S[i].done=false}}
+  ERR=null;save();render();return;
+ }
+ if(id==='pin'){D.pin=!D.pin;save();t.innerHTML=(D.pin?'☑':'☐')+' Kolomtitels vastzetten';posHeader()}
+ else if(id==='add'||id==='repl'){var a=parseNames($('paste').value);if(a.length)addNames(a,id==='repl')}
+ else if(id==='dl')download();
+ else if(id==='prn'){try{window.print()}catch(x){fallbackMsg('Afdrukken niet beschikbaar op dit toestel.')}}
+ else if(id==='mail'){window.location.href='mailto:?subject='+encodeURIComponent('Rugslag resultaten')+'&body='+encodeURIComponent(tsv())}
+ else if(id==='copy'){var ta=$('out');ta.removeAttribute('readonly');ta.focus();ta.select();try{ta.setSelectionRange(0,999999)}catch(x){}
+  var ok=false;try{ok=document.execCommand('copy')}catch(x){}
+  ta.setAttribute('readonly','readonly');t.innerHTML=ok?'Gekopieerd ✓':'Selecteer en kopieer manueel'}
+},false);
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.id==='gname'){var n=t.value.replace(/^\s+|\s+$/g,'');if(n){G().name=n;save();render()}}
+ else if(t.id==='file'&&t.files&&t.files[0]){
+  var r=new FileReader();
+  r.onload=function(){var a=parseNames(String(r.result));if(a.length)addNames(a,true);else{msg='Geen namen gevonden in het bestand.';render()}};
+  r.readAsText(t.files[0]);
+ }
+},false);
+window.addEventListener('scroll',posHeader,false);
+window.addEventListener('touchmove',posHeader,false);
+window.addEventListener('resize',posHeader,false);
+load();render();
+})();
+</script>
+</body>
+</html>
